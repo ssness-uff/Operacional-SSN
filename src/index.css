@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --paper-0: #E9EFEA;
+  --paper-1: #FFFFFF;
+  --paper-2: #F4F7F4;
+  --paper-3: #DCE5D8;
+
+  --ink-0: #0C1A10;
+  --ink-1: #1B2A1E;
+  --ink-2: #46584A;
+  --ink-3: #6B7A6E;
+
+  --line-1: #D7E2D4;
+  --line-2: #B9C7B2;
+
+  --brand: #2F6B4F;
+  --brand-2: #1B4332;
+  --brand-soft: #DCEFE2;
+  --brand-text: #173A2A;
+
+  --gold: #D4A017;
+  --gold-2: #8A6A0C;
+  --gold-soft: #FBEFC9;
+
+  --ok: #2F6B4F;
+  --ok-bg: #DCEFE2;
+  --warn: #8A6508;
+  --warn-bg: #FBEFC9;
+  --danger: #B03A3A;
+  --danger-bg: #F7E0E0;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-fast: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html, body {
+    background-color: var(--paper-0);
+    color: var(--ink-1);
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-serif-title {
+    font-family: "Source Serif 4", Georgia, serif;
+    letter-spacing: -0.01em;
+    color: var(--ink-0);
+    text-wrap: balance;
+  }
+
+  table, th, td {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono-tab {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: var(--gold-soft);
+    color: var(--ink-0);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile press & snappy ease-out (excluded from A4 print sheets) */
+button:not(:disabled):not(.no-press),
+[role="tab"]:not(:disabled),
+a[download] {
+  transition:
+    transform 140ms var(--ease-out-quint),
+    background-color 140ms var(--ease-out-quint),
+    border-color 140ms var(--ease-out-quint),
+    color 140ms var(--ease-out-quint),
+    opacity 140ms var(--ease-out-quint);
+}
+
+button:not(:disabled):not(.no-press):active,
+[role="tab"]:not(:disabled):active,
+a[download]:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ssn-hover-card {
+    transition:
+      border-color 160ms var(--ease-out-quint),
+      background-color 160ms var(--ease-out-quint),
+      transform 160ms var(--ease-out-quint);
+  }
+  .ssn-hover-card:hover {
+    border-color: var(--brand);
+    transform: translateY(-1px);
+  }
+}
+
+/* Scrollbar refinement */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-3);
+}
+
+/* Official A4 Sheet styles for GEDOC Preview & Print */
+.a4-sheet {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  background: #FFFFFF;
+  color: #111111;
+  font-family: "Plus Jakarta Sans", "Calibri", sans-serif;
+  font-size: 11.5pt;
+  line-height: 1.32;
+  padding: 18mm 15mm 18mm 25mm;
+  box-shadow: 0 4px 20px rgba(27, 67, 50, 0.10), 0 1px 4px rgba(27, 67, 50, 0.08);
+  border: 1px solid #D9E3D3;
+}
+
+.a4-sheet.landscape {
+  width: 297mm;
+  min-height: 210mm;
+  padding: 14mm 18mm;
+}
+
+.a4-sheet .a4-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.a4-sheet .a4-table th,
+.a4-sheet .a4-table td {
+  border: 1px solid #4A554C;
+  padding: 2mm 2.5mm;
+  font-size: 10pt;
+  vertical-align: middle;
+}
+
+.a4-sheet .a4-table th {
+  background-color: #1B4332;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.a4-sheet .a4-table tr:nth-child(even) td {
+  background-color: #F9FBF8;
+}
+
+.a4-sheet .a4-table td.sig-ausente {
+  background: repeating-linear-gradient(45deg, #F0ECE0, #F0ECE0 3px, #E2DCC8 3px, #E2DCC8 6px);
+}
+
+.a4-sheet tfoot tr.total-row td {
+  background-color: #F5DF95 !important;
+  color: #173A2A !important;
+  font-weight: 700;
+  border-top: 2px solid #D4A017;
+  border-bottom: 2px solid #D4A017;
+}
+
+/* Manual de Atos Oficiais UFF — Folha A4 sem estilização decorativa */
+.a4-sheet.manual-uff {
+  padding: 20mm 15mm 20mm 30mm;
+  font-family: Calibri, "Roboto", "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 12pt;
+  line-height: 1.45;
+  color: #111111;
+  background: #FFFFFF;
+}
+
+.a4-sheet.manual-uff.landscape {
+  padding: 15mm 20mm;
+}
+
+.print-only {
+  display: none;
+}
+
+.a4-sheet .brasao-uff,
+.brasao-uff {
+  display: block;
+  width: 22mm;
+  max-width: 22mm;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 3mm auto;
+}
+
+.a4-sheet.manual-uff .a4-table th {
+  background-color: #EFEFEF;
+  color: #111111;
+  border: 1px solid #333333;
+  font-size: 9pt;
+}
+
+.a4-sheet.manual-uff .a4-table td {
+  border: 1px solid #333333;
+  color: #111111;
+}
+
+.a4-sheet.manual-uff .a4-table tr:nth-child(even) td {
+  background-color: #FFFFFF;
+}
+
+.a4-sheet.manual-uff .a4-table td.sig-ausente {
+  background: repeating-linear-gradient(45deg, #F3F3F3, #F3F3F3 3px, #E3E3E3 3px, #E3E3E3 6px);
+}
+
+.a4-sheet.manual-uff .uff-ementa {
+  margin-left: 90mm;
+  text-align: justify;
+  font-size: 11.5pt;
+  line-height: 1.35;
+}
+
+.a4-sheet.manual-uff .uff-indent {
+  text-indent: 25mm;
+  text-align: justify;
+}
+
+.a4-sheet.manual-uff .ata-line {
+  display: grid;
+  grid-template-columns: 7mm 1fr;
+  gap: 2mm;
+  align-items: baseline;
+}
+
+.a4-sheet.manual-uff .ata-line-num {
+  font-size: 8.5pt;
+  color: #555555;
+  text-align: right;
+  user-select: none;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .gedoc-scale-wrap {
+    transform: none !important;
+    width: 100% !important;
+    margin-bottom: 0 !important;
+  }
+  .a4-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    min-height: auto !important;
+    padding: 0 !important;
+  }
+  .a4-sheet.landscape {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+  .a4-sheet.manual-uff {
+    padding: 0 !important;
+  }
+  @page {
+    size: A4 portrait;
+    margin: 20mm 15mm 20mm 30mm;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
